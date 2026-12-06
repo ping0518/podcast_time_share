@@ -2667,6 +2667,25 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 #app .chip.miss{border:2px dashed #16181D}
 #app .chip.no{color:#5A5F69;font-weight:500}
 #app .fin{font-weight:900;font-size:15px;margin-top:14px}
+/* footer: page number never wraps */
+#deck .foot{gap:24px;align-items:baseline}
+#deck .foot p:first-child{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deck .foot .pg{flex:0 0 auto;white-space:nowrap}
+#deck #selfsuff .foot p:first-child{font-size:21px}
+/* congrats screen (phone) */
+.cg{text-align:center;padding:18px 0 8px}
+.cg .medal{width:132px;height:132px;margin:8px auto 18px;position:relative}
+.cg .medal svg{width:100%;height:100%;animation:cgPop .7s cubic-bezier(.2,1.4,.4,1) both}
+.cg h1{font-size:30px;line-height:1.25;margin:0 0 10px;animation:cgUp .6s .25s both}
+.wrap .cg p.go{font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-weight:700;font-size:24px;margin:18px 0 6px;animation:cgUp .6s .5s both}
+.cg .strip{display:flex;height:6px;width:160px;margin:14px auto}
+.cg .strip i{flex:1}
+.cg .sc{font-size:15px;color:#5A5F69;margin-top:14px}
+@keyframes cgPop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes cgUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.cfp{position:fixed;top:-12px;width:8px;height:14px;z-index:50;pointer-events:none;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.cg *{animation:none!important}.cfp{display:none}}
 
 </style></head>
 <body>
@@ -3084,7 +3103,7 @@ if(params.get("play")){
   var top='<div class="top"><div style="background:#C2410C"></div><div style="background:#0F766E"></div><div style="background:#1D4ED8"></div><div style="background:#6D28D9"></div></div>';
   function badge(){return '<span class="badge'+(team==="B"?" b":"")+'">'+teamName(team)+(me.name?'　'+esc(me.name):'')+'</span>'}
   function screen(html){app.innerHTML=top+'<div class="wrap">'+html+'</div>';window.scrollTo(0,0)}
-  var tick=null,t0=0,cli=null,TP="",net="wait",curPhase=null,waiting=0,until={};
+  var tick=null,t0=0,cli=null,TP="",net="wait",curPhase=null,waiting=0,until={},shownCg=false;
   function timer(k,onEnd){clearInterval(tick);t0=Date.now();
     var end=t0+DUR[k]; if(until[k]){var u=until[k]; end=Math.max(t0+3000,Math.min(t0+DUR[k],u))}
     function upd(){var r=end-Date.now(),el=document.getElementById("tm");if(el){el.textContent="剩 "+fmt(Math.max(0,r));el.classList.toggle("hot",r<=10000)} if(r<=0){clearInterval(tick);onEnd()}}
@@ -3098,11 +3117,12 @@ if(params.get("play")){
   function setNet(s){net=s;var e=document.getElementById("net");if(e)e.textContent=s==="on"?"已連線大螢幕":s==="wait"?"連線中…":"目前離線，答案只會留在你的手機"}
   if(sess) cli=connect(bIdx,sess,function(c,T){TP=T;c.subscribe([T+"phase",T+"ctl"]);sendAll()},function(t,d){
     if(t==="ctl"&&d&&d.req==="sync") sendAll();
-    if(t==="phase"&&d){curPhase=d.phase; until=d.until||{}; if(waiting===1&&(curPhase==="q1"||curPhase==="q2")) q1(); else if(waiting===2&&curPhase==="q2") q2()}
+    if(t==="phase"&&d){curPhase=d.phase; until=d.until||{}; if(curPhase==="done"){ if(!shownCg) congrats(); return } if(waiting===1&&(curPhase==="q1"||curPhase==="q2")) q1(); else if(waiting===2&&curPhase==="q2") q2()}
   },setNet);
   else net="off";
   function route(){ waiting=0;
     if(!me.name) return join();
+    if(curPhase==="done") return congrats();
     if(!me.q1) return wait(1);
     if(!me.q2) return wait(2);
     done();
@@ -3208,6 +3228,18 @@ if(params.get("play")){
         return '<div class="chip '+cls+'"><span>'+o.t+'</span><em>'+tag+'</em></div>'}).join("")+'</div>'+
       '<p class="fin">答案解說與兩組成績請看大螢幕。</p>');
   }
+  function congrats(){
+    shownCg=true; waiting=0; clearInterval(tick);
+    var tot=(me.q1s||0)+(me.q2s||0);
+    screen('<div class="cg"><div class="medal"><svg viewBox="0 0 120 120"><path d="M38 6 L60 52 L82 6" fill="none" stroke="#16181D" stroke-width="8"/><circle cx="60" cy="74" r="38" fill="#16181D"/><circle cx="60" cy="74" r="30" fill="none" stroke="#F7F6F2" stroke-width="2"/><path d="M45 74 L56 85 L77 62" fill="none" stroke="#F7F6F2" stroke-width="7" stroke-linecap="square"/></svg></div>'+
+      '<p class="eb">MISSION COMPLETE · '+teamName(team)+'</p><h1>恭喜完成<br>RDC 任務訓練</h1>'+
+      '<div class="strip"><i style="background:#C2410C"></i><i style="background:#0F766E"></i><i style="background:#1D4ED8"></i><i style="background:#6D28D9"></i></div>'+
+      '<p class="go">我們開始練習吧！</p><p>請放下手機，跟著講師進入角色扮演。</p>'+
+      (me.name?'<p class="sc">'+esc(me.name)+(me.q1||me.q2?'　·　任務得分 '+tot+' / 100':'')+'</p>':'')+'</div>');
+    try{ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ var C=["#C2410C","#0F766E","#1D4ED8","#6D28D9","#16181D"];
+      for(var i=0;i<40;i++){var e=document.createElement("i");e.className="cfp";e.style.left=Math.random()*100+"vw";e.style.background=C[i%5];e.style.animationDuration=(1.8+Math.random()*1.6)+"s";e.style.animationDelay=(Math.random()*.6)+"s";document.body.appendChild(e);setTimeout(function(x){return function(){x.remove()}}(e),4200)} } }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([80,60,80]) }catch(e){}
+  }
   route();
   return;
 }
@@ -3285,10 +3317,10 @@ function render(){
   var st=net==="on"?("即時連線中 · 場次 "+sess.slice(0,4).toUpperCase()):net==="wait"?"連線中…":"離線：大螢幕不會更新";
   document.querySelectorAll(".live").forEach(function(e){e.textContent=st});
 }
-function syncPhase(){ // 翻到任務頁時自動開放該任務
-  var id=slides[cur]&&slides[cur].id, want=id==="task1"?"q1":id==="task2"?"q2":null;
-  if(!want) return; var order=["lobby","q1","q2"]; if(order.indexOf(want)<=order.indexOf(hostPhase)) return;
-  hostPhase=want; deadline[want]=Date.now()+DUR[want]+2000; publishPhase();
+function syncPhase(){ // 翻到任務頁時自動開放該任務；最後一頁＝恭喜
+  var id=slides[cur]&&slides[cur].id, last=cur===slides.length-1, want=last?"done":id==="task1"?"q1":id==="task2"?"q2":null;
+  if(!want) return; var order=["lobby","q1","q2","done"]; if(order.indexOf(want)<=order.indexOf(hostPhase)) return;
+  hostPhase=want; if(DUR[want]) deadline[want]=Date.now()+DUR[want]+2000; publishPhase();
 }
 // ----- 翻頁 -----
 var deck=document.getElementById("deck"), slides=[].slice.call(deck.querySelectorAll(":scope>section")), cur=0;
