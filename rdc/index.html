@@ -3287,7 +3287,7 @@ if(params.get("play")){
     screen('<div class="cg"><div class="medal"><svg viewBox="0 0 120 120"><path d="M38 6 L60 52 L82 6" fill="none" stroke="#16181D" stroke-width="8"/><circle cx="60" cy="74" r="38" fill="#16181D"/><circle cx="60" cy="74" r="30" fill="none" stroke="#F7F6F2" stroke-width="2"/><path d="M45 74 L56 85 L77 62" fill="none" stroke="#F7F6F2" stroke-width="7" stroke-linecap="square"/></svg></div>'+
       '<p class="eb">MISSION COMPLETE · '+teamName(team)+'</p><h1>恭喜完成<br>RDC 任務訓練</h1>'+
       '<div class="strip"><i style="background:#C2410C"></i><i style="background:#0F766E"></i><i style="background:#1D4ED8"></i><i style="background:#6D28D9"></i></div>'+
-      '<p class="go">我們開始練習吧！</p><p>請放下手機，跟著講師進入角色扮演。</p>'+
+      '<p class="go">我們開始練習吧！</p><p>請放下手機，看大螢幕準備開始演練。</p>'+
       (me.name?'<p class="sc">'+esc(me.name)+(me.q1||me.q2?'　·　任務得分 '+tot+' / 100':'')+'</p>':'')+'</div>');
     try{ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ var C=["#C2410C","#0F766E","#1D4ED8","#6D28D9","#16181D"];
       for(var i=0;i<40;i++){var e=document.createElement("i");e.className="cfp";e.style.left=Math.random()*100+"vw";e.style.background=C[i%5];e.style.animationDuration=(1.8+Math.random()*1.6)+"s";e.style.animationDelay=(Math.random()*.6)+"s";document.body.appendChild(e);setTimeout(function(x){return function(){x.remove()}}(e),4200)} } }catch(e){}
