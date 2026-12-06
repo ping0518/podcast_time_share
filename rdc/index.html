@@ -2436,7 +2436,7 @@ html,body{margin:0;height:100%;background:#16181D;overflow:hidden}
 .qrbox{width:300px;height:300px;background:#FFFFFF;padding:12px;margin:12px 0}
 .qrbox svg{width:300px;height:300px;display:block}
 body.player #deck,body.player #nav,body.player #notes{display:none!important}
-body:not(.player) #app{display:none}
+body:not(.player):not(.presenter) #app{display:none}
 .teamname{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:48px;line-height:1}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .tcol{border-top:6px solid #16181D;padding-top:16px;display:flex;flex-direction:column}
@@ -2686,6 +2686,41 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 .cfp{position:fixed;top:-12px;width:8px;height:14px;z-index:50;pointer-events:none;animation:cfFall linear forwards}
 @keyframes cfFall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.cg *{animation:none!important}.cfp{display:none}}
+/* drill slide */
+
+.drillwrap{display:grid;grid-template-columns:1fr 120px 1fr;gap:0;margin-top:8px;align-items:stretch}
+.drole{border:2px solid #16181D;background:#FFFFFF;display:flex;flex-direction:column;animation:flyIn .6s both}
+.drole.b{border-style:double;border-width:8px;animation-delay:.15s}
+.drole .dhead{display:flex;align-items:center;gap:20px;padding:14px 28px;background:#16181D}
+.drole.b .dhead{background:#F7F6F2;border-bottom:2px solid #16181D}
+.drole .dletter{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:64px;line-height:1;color:#FFFFFF}
+.drole .dwho{font-size:34px;font-weight:700;color:#FFFFFF}
+.drole.b .dletter,.drole.b .dwho{color:#16181D}
+.drole .dbig{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:120px;line-height:1;padding:18px 28px 0;letter-spacing:-2px}
+.drole .dsub{font-size:32px;color:#5A5F69;padding:4px 28px 10px}
+.drole .rows{padding:0 28px 16px}
+.drole .row{grid-template-columns:minmax(0,1fr)!important;padding:7px 0!important}
+.drole .row .v{font-size:28px}
+.dvs{display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:44px;color:#5A5F69}
+.dnext{position:absolute;right:128px;top:196px;font-size:32px;font-weight:700;color:#16181D;border:2px solid #16181D;padding:8px 22px}
+@media (prefers-reduced-motion:reduce){.drole{animation:none}}
+/* presenter window */
+body.presenter #deck,body.presenter #nav,body.presenter #notes{display:none!important}
+body.presenter{background:#F7F6F2;overflow:hidden}
+.pres{position:fixed;inset:0;display:flex;flex-direction:column;font-family:'Noto Sans TC',sans-serif;color:#16181D}
+.pres .ptop{display:flex;align-items:baseline;gap:20px;padding:14px 24px;background:#16181D;color:#FFF}
+.pres .pno{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:30px}
+.pres .pt{flex:1;font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pres .pclk{font-family:'JetBrains Mono',monospace;font-size:20px;color:#D3D0C8}
+.pres .pnote{flex:1;overflow:auto;padding:24px 28px;font-size:var(--pfs,30px);line-height:1.6;white-space:pre-wrap}
+.pres .pbot{display:flex;align-items:center;gap:16px;padding:12px 24px;border-top:2px solid #16181D;background:#FFF}
+.pres .pnx{flex:1;font-size:20px;color:#5A5F69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pres .pbtns{display:flex;gap:8px}
+.pres button{font:700 18px 'Noto Sans TC',sans-serif;padding:8px 14px;border:2px solid #16181D;background:#FFF;color:#16181D;cursor:pointer}
+.pres button:hover{background:#16181D;color:#FFF}
+.pres .pwarn{padding:8px 24px;color:#C2410C}
+body.presenter #app.pres{max-width:none;margin:0;min-height:0;background:#F7F6F2}
+body.presenter #app.pres p{font-size:inherit;margin:0}
 
 </style></head>
 <body>
@@ -2769,7 +2804,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <p class="tnames" id="nmB">等待加入…</p>
 </div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">02 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">02 / 21</p></div>
 <aside>請學員分成 A、B 兩組：A 組掃畫面最左邊、B 組掃最右邊的 QR Code，並輸入暱稱。手機上方會清楚顯示組別，掃錯可以在手機上直接改到另一組。加入後手機會停在等待畫面；翻到任務 1、任務 2 那兩頁時，手機會自動開放作答。每個班級上課前按一次「新的一場」。成績只在連線當下傳到大螢幕，不會被儲存。</aside>
 </section>
 <section id="why" data-transition="fade">
@@ -2785,7 +2820,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="fail"><svg class="svgi ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><p>協調部署與營運管理失敗，受災民眾的結果極不理想</p></div>
 </div></div>
 <p style="font-size:30px;margin-top:32px"><b>之後：</b>全球醫療界承諾不再重蹈覆轍，WHO EMT Initiative 由此開始；協調，就從入境的第一個聯絡點做起。</p>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.8　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">03 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.8　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">03 / 21</p></div>
 <aside>p.8：2010 年海地地震後，數百支醫療隊湧入已不堪負荷的國家衛生體系，許多隊伍準備不足、沒有當地執業執照、缺乏基本自給自足，協調失敗，受災民眾的結果極不理想。這是 EMT Initiative 的起點。最後一句「協調從第一個聯絡點做起」是本簡報的串場，不是 Handbook 原句。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2801,7 +2836,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="row" style="grid-template-columns:200px minmax(0,1fr)"><p class="k" style="font-size:60px;text-align:center">D</p><p class="v"><b>Departure</b>　<br>離境：隊伍離任的管理由 EMTCC 協調(5.7章)</p></div>
 <div class="row" style="grid-template-columns:200px minmax(0,1fr)"><p class="k" style="font-size:60px;text-align:center">C</p><p class="v"><b>Centre</b>　<br>設在入境點（國際機場或海港）<br>是 OSOCC 的一部分</p></div>
 </div></div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">04 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">04 / 21</p></div>
 <aside>p.16：RDC 是 OSOCC 的一部分，通常設在 I-EMT 的入境點（國際機場或海港），引導抵達的隊伍到相關協調機制接受任務分配。p.34：RDC 是國際援助的第一個聯絡點。Handbook 沒有把離任管理列為 RDC 的工作，5.7 節（p.43–44）由 EMTCC 協調。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2818,7 +2853,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
   </div>
   <div style="position:absolute; bottom:64px; left:128px; width:1664px; display:flex; flex-direction:row; justify-content:space-between; padding:12px 0 0; border-top:1px solid #16181d">
     <p style="min-width:min-content; font-family:'Noto Sans TC', Arial, sans-serif; font-size:24px; line-height:1.5; color:#5a5f69">來源：WHO《EMTCC Coordination Handbook》p.15–16、23　｜　115年度 災難醫療協調課程（T-DHCC）</p>
-    <p style="min-width:min-content; font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; line-height:1.5; color:#5a5f69">05 / 20</p>
+    <p style="min-width:min-content; font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; line-height:1.5; color:#5a5f69">05 / 21</p>
   </div>
   <div id="962a93cf" style="position:absolute; top:415.81px; left:128px; width:341px; height:249px; display:flex; flex-direction:column; padding:28px 32px; background:#ffffff; border:2px solid #16181d; opacity:1">
     <p style="flex:0 0 auto; margin:0 0 10px 0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:700; line-height:1.5; letter-spacing:3.4px; color:#5a5f69">01 · 入境</p>
@@ -2858,7 +2893,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 </div>
 <div style="display:flex;flex-direction:column"><div class="cdbox"><p class="label">剩餘時間 · TIME LEFT</p><p class="cd" id="cd1">0:30</p></div><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t1sA">–</p><p class="meta" id="t1nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t1sB">–</p><p class="meta" id="t1nB">已作答 0 / 0</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(1)">公布答案</button></div></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">06 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">06 / 21</p></div>
 <aside>翻到這一頁時，學員手機會自動開放任務 1，倒數 30 秒。時間到時，沒作答的人記 0 分，大螢幕會自動公布答案；也可以提早按「公布答案」（或鍵盤 A）。公布後翻到下一頁講解。</aside>
 </section>
 <section id="where" data-transition="fade">
@@ -2874,7 +2909,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 </div>
 <div class="fill"></div>
 <p class="muted" style="font-size:28px">RDC 收到的資訊會轉給 EMTCC 與 OSOCC，作為後續任務分配的依據。</p>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16–17、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">07 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16–17、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">07 / 21</p></div>
 <aside>p.16–17、p.34：INSARAG 分類的 USAR 隊若最先抵達，負責建立初始 RDC，並可持續支援。抵達的 I-EMT 也可協助建立；若尚無 RDC，可先執行類似角色，直到衛生部門在 WHO 支援下接手。p.35：是否增開 RDC 依實際情況決定。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2885,7 +2920,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="tl" style="flex:1">
 <div class="col"><p class="t">0–12 h</p><p>決定啟動 EMTCC</p><p>開放線上登記（VOSOCC）</p><p>發出邀請資訊函</p></div><div class="col hl" style="translate:-16px -1px"><p class="t">12–24 h</p><p class="key">決定設立 RDC</p><p>確認 I-EMT 抵達與註冊流程</p><p>設立協調辦公室與聯絡中心</p></div><div class="col"><p class="t">24–48 h</p><p>註冊資料庫上線</p><p>第一份在國內 EMT 名單</p><p>第一份情況報告</p></div><div class="col"><p class="t">&gt;48 h</p><p>任務分配全面運作</p><p>EMT 定期回報</p><p>每日情況報告</p></div><div class="col"><p class="t">&gt;1 週</p><p>離任 SOP 發給所有 EMT</p><p>品質保證實地訪視</p></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.27（Checklist 1）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">08 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.27（Checklist 1）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">08 / 21</p></div>
 <p id="072a31b6" style="box-sizing:border-box;position:absolute;width:226.71px;font-family:'Noto Sans TC', Arial, sans-serif;font-size:24px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:0;text-transform:none;transform:translate(-50%, -50%);top:calc(50% + 63.79px);left:calc(50% - 29.35px)">第一次協調會議</p>
 <aside>p.27 Checklist 1（營運啟動檢核表），時間從災害發生起算。RDC 的設立決定在 12–24 小時；抵達與註冊 SOP 最好在第一支 I-EMT 抵達前，或災後 24–48 小時內確認（p.22）。每欄只選列重點項目，完整 31 項見 p.27。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
@@ -2900,7 +2935,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="card"><p class="num">03</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><p class="tag">BRIEF</p><h3>簡報</h3><p>說明最新災情、後勤、安全與 EMTCC 位置</p></div>
 <div class="card"><p class="num">04</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg><p class="tag">SUPPORT</p><h3>協助入境點</h3><p>協調交通管制、地勤、倉儲與聯絡</p></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34–35（5.3 節）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">09 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34–35（5.3 節）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">09 / 21</p></div>
 <aside>四件事對應 5.3 節的 RDC 營運重點（p.34）；查驗出自 p.35 的初步交叉核對。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2908,7 +2943,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <p class="eyebrow">從抵達到派遣 · ARRIVAL TO TASKING</p>
 <h2>國際 EMT 的六個步驟</h2>
 <svg class="ruler" width="1664" height="24" viewBox="0 0 1664 24" aria-label="刻度尺分隔線"><defs><pattern id="mn8" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#5A5F69"/></pattern><pattern id="mj8" width="120" height="22" patternUnits="userSpaceOnUse"><rect width="2" height="22" fill="#16181D"/></pattern></defs><rect width="1664" height="2" fill="#16181D"/><rect width="1664" height="10" fill="url(#mn8)"/><rect width="1664" height="22" fill="url(#mj8)"/><rect x="1662" width="2" height="22" fill="#16181D"/></svg><div class="cards c6" style="flex:1"><div class="card"><p class="num">1</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-7 18-3-7z"/><path d="M11 14l10-11"/></svg><p class="who lt">隊伍</p><h3>提出援助</h3><p>援助提議獲接受核准前，不應出發</p></div><div class="card"><p class="num">2</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><p class="who lt">隊伍</p><h3>線上登記</h3><p>抵達前在 VOSOCC 完成登記，爭取處理時間</p></div><div class="card"><p class="num">3</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg><p class="who">RDC</p><h3>RDC 報到</h3><p>初步登記、交叉核對；取得 EMTCC 位置與協調會議時間</p></div><div class="card"><p class="num">4</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 6 2 6 5"/></svg><p class="who">EMTCC</p><h3>完成註冊</h3><p>隊長親自到 EMTCC 繳交文件，提出後勤需求</p></div><div class="card"><p class="num">5</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg><p class="who">EMTCC</p><h3>任務分配</h3><p>依類型與能力配對需求，發給派遣信</p></div><div class="card"><p class="num">6</p><svg class="svgi ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 4 14 20 17 12 21 12"/></svg><p class="who lt">隊伍</p><h3>部署回報</h3><p>縮短部署到開始服務的時間；急性期每日回報</p></div></div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.22–23、34–35、40　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">10 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.22–23、34–35、40　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">10 / 21</p></div>
 <aside>1：p.22 援助提議被接受核准前不應部署。2：p.22、34 在 VOSOCC 線上登記，最好在出發前完成。3：p.23、35 RDC 初步登記標示隊伍已入境，並在此取得 EMTCC 位置、聯絡方式與協調會議時間地點；RDC 做初步交叉核對。4：p.23 隊長親自到 EMTCC 完成註冊、繳交文件、提出後勤支援需求。5：p.35 任務分配依類型、能力與需求；Letter of Deployment 載明分配地點，由衛生部門授權。6：p.23 縮短部署到開始營運的時間；p.40 急性期每日回報，穩定後改每週。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2923,7 +2958,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="rows"><div class="row" style="grid-template-columns:72px minmax(0,1fr)"><p class="k">1</p><p class="v">每位隊員的護照影本</p></div><div class="row" style="grid-template-columns:72px minmax(0,1fr)"><p class="k">2</p><p class="v">臨床人員的有效執業執照（醫師、護理或相關執照）</p></div><div class="row" style="grid-template-columns:72px minmax(0,1fr)"><p class="k">3</p><p class="v">當地對口單位的介紹函或邀請函</p></div></div></div>
 </div>
 <p style="font-size:30px;margin-top:24px"><b>交叉核對：</b>隊伍聲明的能力，與受災地請求的援助是否相符。註冊以「每一支 EMT」為單位，不是以組織為單位。</p>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">11 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">11 / 21</p></div>
 <aside>p.34：EMT 註冊至少收集聯絡方式、類型、醫療服務與後勤能力、預計停留時間；以每支 EMT 為單位。可能要求的附件：護照影本、臨床人員有效執業執照、當地對口單位介紹／邀請函。p.35：抵達 RDC 時做聲明能力與請求援助的初步交叉核對，RDC 需要專門的 EMT 人員支援。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2939,7 +2974,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <p style="margin-top:8px">流程複雜、資源不足時拆成兩站：</p>
 <div class="rows" style="margin-top:20px"><div class="row" style="grid-template-columns:72px minmax(0,1fr);padding:16px 0"><p class="k">1</p><p class="v">在 RDC 登記</p></div><div class="row" style="grid-template-columns:72px minmax(0,1fr);padding:16px 0"><p class="k">2</p><p class="v">到 EMTCC 完成授權與任務分配</p></div></div></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">12 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">12 / 21</p></div>
 <aside>p.35：手冊指出，因複雜度與所需資源，大型災難的應變很可能無法採用一站式。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2953,7 +2988,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="panel"><p class="label" style="margin-bottom:16px">對入境點當局 · TO AUTHORITIES</p><h3>協調國際資源抵達</h3>
 <div class="rows" style="margin-top:16px"><div class="row" style="grid-template-columns:240px minmax(0,1fr)"><p class="k">交通</p><p class="v">空中／地面交通管制</p></div><div class="row" style="grid-template-columns:240px minmax(0,1fr)"><p class="k">地勤</p><p class="v">地面服務</p></div><div class="row" style="grid-template-columns:240px minmax(0,1fr)"><p class="k">倉儲</p><p class="v">物資儲存</p></div><div class="row" style="grid-template-columns:240px minmax(0,1fr)"><p class="k">聯絡</p><p class="v">程序與聯絡窗口</p></div></div></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">13 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">13 / 21</p></div>
 <aside>p.34：5.3 節 RDC 營運重點的第二到第四點。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2967,7 +3002,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="panel"><p class="who lt">抵達的隊伍</p>
 <div class="rows"><div class="row" style="grid-template-columns:56px minmax(0,1fr);padding:16px 0"><svg class="svgi ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><p class="v">援助提議獲接受後才出發</p></div><div class="row" style="grid-template-columns:56px minmax(0,1fr);padding:16px 0"><svg class="svgi ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><p class="v">出發前完成線上登記</p></div><div class="row" style="grid-template-columns:56px minmax(0,1fr);padding:16px 0"><svg class="svgi ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><p class="v">備齊護照、執業執照、邀請函</p></div><div class="row" style="grid-template-columns:56px minmax(0,1fr);padding:16px 0"><svg class="svgi ico-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><p class="v">在 EMTCC 註冊時提出後勤與營運支援需求</p></div></div></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.22–23、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">14 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.22–23、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">14 / 21</p></div>
 <aside>左欄：p.22 抵達與註冊 SOP 最好在第一支 I-EMT 抵達前確認，並透過 Virtual OSOCC 發布（含簽證與海關程序）；p.35 RDC 人員要熟悉 VOSOCC、能更新資訊，了解 EMTCC 方法與 OSOCC 概念。右欄：p.22 援助提議獲接受後才部署；p.34 理想上出發前完成線上登記；p.34 附件文件；p.23 後勤需求在 EMTCC 註冊時提出。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -2982,7 +3017,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 </div>
 <div style="display:flex;flex-direction:column"><div class="cdbox"><p class="label">剩餘時間 · TIME LEFT</p><p class="cd" id="cd2">1:00</p></div><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t2sA">–</p><p class="meta" id="t2nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t2sB">–</p><p class="meta" id="t2nB">已作答 0 / 0</p></div></div><div class="board totals" style="margin-top:28px"><div class="tcol"><p class="lead-badge" id="winA">領先</p><p class="label">A 組 · 兩任務總分</p><p class="score sm2" id="totA">–</p></div><div class="tcol b"><p class="lead-badge" id="winB">領先</p><p class="label">B 組 · 兩任務總分</p><p class="score sm2" id="totB">–</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(2)">公布答案</button></div></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">15 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">15 / 21</p></div>
 <aside>翻到這一頁時，學員手機會自動開放任務 2，倒數 60 秒。時間到時，手機會用學員已選的項目自動送出，大螢幕自動公布選擇比例、正解與兩組總分；也可以提早按「公布答案」（或鍵盤 A）。公布後翻到下一頁講解開設條件。</aside>
 </section>
 <section id="minimum" data-transition="fade">
@@ -2997,7 +3032,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="rows" style="margin-top:40px">
 <div class="row" style="grid-template-columns:420px minmax(0,1fr)"><p class="k">其他物品</p><p class="v">裝箱好的辦公室文具 ・ RDC 旗幟 ・ RDC 表格和文件</p></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">16 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">16 / 21</p></div>
 <aside>p.35：5.3 節列出建立和運行初始 RDC 的最低條件。BGAN 是 Broadband Global Area Network，衛星寬頻，可在沒有固定網路的地方上網。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -3024,14 +3059,14 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <p style="font-size:28px">發電、通訊、食物、帳篷、工具；水處理、衛生設施、醫療廢棄物（至少 2 天容量）</p>
 <p style="font-size:28px;margin-top:12px"><b>例外：</b>燃油（在當地取得）、重型運輸車輛</p>
 </div></div>
-<div class="foot"><p>來源：WHO《Classification and minimum standards for EMTs》（Blue Book, 2021）第 6 章、附件 4　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">17 / 20</p></div>
+<div class="foot"><p>來源：WHO《Classification and minimum standards for EMTs》（Blue Book, 2021）第 6 章、附件 4　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">17 / 21</p></div>
 <aside>RDC 報到與 EMTCC 註冊時，要確認醫療隊的後勤與自給自足能力（EMTCC Handbook p.23、34、36；註冊表 p.54 的「自備野戰設施」與「後勤限制或需要支援」欄位）。具體天數與用水量出自 WHO Blue Book（2021）：附件 4 第 92 項國內隊至少 3 天、第 94 項國際隊至少 14 天並有補給機制、第 95 項抵達時自備 48–72 小時飲用水，燃油與重型運輸車輛除外；6.3.1 節用水量；6.3.4 節醫療廢棄物至少 2 天容量。Blue Book 頁碼約 p.100–109、130–131，引用前請再核對原文。角色扮演時，扮演 RDC 的組可以拿這頁來問醫療隊。</aside>
 </section>
 <section id="pitfalls" data-transition="fade">
 <p class="eyebrow">常見卡關點 · PITFALLS & FIXES</p>
 <h2>卡在哪裡？Handbook 怎麼建議</h2>
 <svg class="ruler" width="1664" height="24" viewBox="0 0 1664 24" aria-label="刻度尺分隔線"><defs><pattern id="mn14" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#5A5F69"/></pattern><pattern id="mj14" width="120" height="22" patternUnits="userSpaceOnUse"><rect width="2" height="22" fill="#16181D"/></pattern></defs><rect width="1664" height="2" fill="#16181D"/><rect width="1664" height="10" fill="url(#mn14)"/><rect width="1664" height="22" fill="url(#mj14)"/><rect x="1662" width="2" height="22" fill="#16181D"/></svg><div class="rows"><div class="pit"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif">01</p><p class="k">未登記或提早抵達的隊伍</p><p class="v">一定要找出來完成註冊；RDC 不能自行拒收，要不要拒絕只能由衛生部門決定</p><p class="pg">p.33–34</p></div><div class="pit"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif">02</p><p class="k">能力和需求對不上</p><p class="v">抵達前線上登記，RDC 交叉核對聲明能力與請求援助</p><p class="pg">p.35</p></div><div class="pit"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif">03</p><p class="k">隊伍等任務分配等到不耐</p><p class="v">週期性分配（每日一到兩次），事先說明流程與理由</p><p class="pg">p.35</p></div><div class="pit"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif">04</p><p class="k">每日回報做不到</p><p class="v">流程簡單有彈性：紙本、電話、信箱、線上；說明目的並回饋報告</p><p class="pg">p.40</p></div><div class="pit"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif">05</p><p class="k">撤離後出現服務缺口</p><p class="v">提前 1–2 週通知 EMTCC，交接計畫與醫療紀錄移交</p><p class="pg">p.43–44</p></div></div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.33–35、40、43–44　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">18 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.33–35、40、43–44　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">18 / 21</p></div>
 <aside>01：p.33–34 有些 I-EMT 在註冊流程建立前就已在國內，或因不知情、不配合而未註冊，必須找出並註冊；只有衛生部門或相關國家當局能拒絕遲交的註冊。02：p.35。03：p.35 週期性任務分配比先到先派更有效，但隊伍要等到下次分配會議才拿到派遣信，應事先清楚說明。04：p.40 常見障礙是臨床工作量、重複回報、網路受限。05：p.43–44。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -3046,7 +3081,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 </div>
 <p class="label" style="margin:40px 0 12px">離任組套 · DEPARTURE PACKAGE 內容（發給所有 EMT）</p>
 <p style="font-size:30px">交接策略 ・ 退出計畫（醫療文件、捐贈設備、住院病人轉照護、後續追蹤）・ 地區醫療官員推薦信 ・ 退出報告 ・ EMTCC 評估調查</p>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.24、43–44（5.7 節）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">19 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.24、43–44（5.7 節）　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">19 / 21</p></div>
 <aside>p.43–44（5.7 節）：協調 EMT 離任與交接，與部署時的協調同樣重要，甚至更重要，避免服務出現缺口。所有要求與表格說明彙編成離任組套（Departure Package）發給各隊。Handbook 把這段列為 EMTCC 的工作，不是 RDC 的；RDC 只出現在名稱的 Departure。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
@@ -3060,14 +3095,32 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 <div class="row" style="grid-template-columns:160px minmax(0,1fr)"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px">02</p><p class="v" style="font-size:36px"><b>登記、查驗、簡報、協助</b>　資訊轉給 EMTCC 與 OSOCC</p></div>
 <div class="row" style="grid-template-columns:160px minmax(0,1fr)"><p class="k" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px">03</p><p class="v" style="font-size:36px"><b>離任一樣重要</b>　由 EMTCC 協調：提前通知、完整交接、提交退出報告</p></div>
 </div>
-<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34–35、43–44　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">20 / 20</p></div>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34–35、43–44　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">20 / 21</p></div>
 <aside>收尾。來源：WHO《EMTCC Coordination Handbook》（2018）</aside>
 </section>
 
+<section id="drill" data-transition="fade">
+<div class="strip"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div></div>
+<p class="eyebrow">角色扮演演練 · ROLE-PLAY DRILL</p>
+<h2>演練開始</h2>
+<svg class="ruler" width="1664" height="24" viewBox="0 0 1664 24" aria-label="刻度尺分隔線"><defs><pattern id="mn95" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#5A5F69"/></pattern><pattern id="mj95" width="120" height="22" patternUnits="userSpaceOnUse"><rect width="2" height="22" fill="#16181D"/></pattern></defs><rect width="1664" height="2" fill="#16181D"/><rect width="1664" height="10" fill="url(#mn95)"/><rect width="1664" height="22" fill="url(#mj95)"/><rect x="1662" width="2" height="22" fill="#16181D"/></svg>
+<div class="drillwrap">
+<div class="drole a"><div class="dhead"><p class="dletter">A</p><p class="dwho">請 A 隊扮演</p></div>
+<p class="dbig">RDC</p><p class="dsub">接待與註冊中心</p>
+<div class="rows"><div class="row"><p class="v">登記報到、查驗資料</p></div><div class="row"><p class="v">說明當地情況與規定</p></div><div class="row"><p class="v">協助隊伍轉往 EMTCC</p></div></div></div>
+<div class="dvs">VS</div>
+<div class="drole b"><div class="dhead"><p class="dletter">B</p><p class="dwho">請 B 隊扮演</p></div>
+<p class="dbig">EMT</p><p class="dsub">緊急醫療隊</p>
+<div class="rows"><div class="row"><p class="v">出示註冊資料與證照</p></div><div class="row"><p class="v">說明隊伍能力與自給自足</p></div><div class="row"><p class="v">提出後勤需求與問題</p></div></div></div>
+</div>
+<p class="dnext">第 2 輪：兩隊交換角色</p>
+<div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34–35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">21 / 21</p></div>
+<aside>演練開始。第 1 輪 A 隊扮演 RDC、B 隊扮演 EMT（醫療隊），可使用模擬 DMAT 註冊資料（清冊、執照、設備、藥物）。第 2 輪兩隊交換。學員手機在這一頁會顯示「恭喜完成 RDC 任務訓練」。在這頁再按 → 會回到第 1 頁並開新的一場。</aside>
+</section>
 </div>
 <div id="notes"></div>
 <div id="dlg"><div class="box"><p class="dt"></p><p class="db"></p><input type="text" autocomplete="off" spellcheck="false"><p class="de"></p><div class="row"><button class="cancel">取消</button><button class="ok">確定</button></div></div></div>
-<div id="nav"><button onclick="rdcGo(-1)">◀</button><span id="pgno"></span><button onclick="rdcGo(1)">▶</button><button onclick="rdcHome()" title="回第一頁（Home）">⏮</button><span>　← → 換頁　Home 第一頁　F 全螢幕　N 備註</span></div>
+<div id="nav"><button onclick="rdcGo(-1)">◀</button><span id="pgno"></span><button onclick="rdcGo(1)">▶</button><button onclick="rdcHome()" title="回第一頁（Home）">⏮</button><button onclick="rdcPresenter()" title="開講者視窗（P）">講者視窗</button><span>　← → 換頁　Home 第一頁　F 全螢幕　P 講者視窗</span></div>
 <script>
 /* RDC 互動簡報：主持端（簡報）＋學員端（手機） */
 (function(){
@@ -3244,6 +3297,34 @@ if(params.get("play")){
   return;
 }
 
+// =================== 講者視窗（只在講者電腦上，不投影） ===================
+if(params.get("presenter")){
+  document.body.classList.add("presenter");
+  var ss=[].slice.call(document.querySelectorAll("#deck>section")), bc=null, pc=0, t0=Date.now();
+  try{bc=new BroadcastChannel("rdc-deck")}catch(e){}
+  var box=document.getElementById("app"); box.className="pres";
+  function ttl(i){var x=ss[i];if(!x)return "（結束，按 → 回第 1 頁並開新的一場）";var h=x.querySelector("h1,h2");return (h?h.textContent:x.id).replace(/\s+/g," ").trim()}
+  function note(i){var a=ss[i]&&ss[i].querySelector("aside");return a?a.textContent.trim():"（這頁沒有講稿）"}
+  function draw(){ box.innerHTML='<div class="ptop"><span class="pno">'+(pc+1)+' / '+ss.length+'</span><span class="pt">'+esc(ttl(pc))+'</span><span class="pclk" id="pclk"></span></div>'+
+    '<div class="pnote">'+esc(note(pc))+'</div>'+
+    '<div class="pbot"><span class="pnx">下一頁：'+esc(ttl(pc+1))+'</span><span class="pbtns"><button data-c="prev">◀</button><button data-c="next">▶</button><button data-c="home">⏮ 第一頁</button>'+(ss[pc]&&/^task[12]$/.test(ss[pc].id)?'<button data-c="reveal">A 公布答案</button>':'')+'<button data-c="font">字級</button></span></div>'+
+    (bc?'':'<p class="pwarn">這個瀏覽器不支援講者視窗同步。</p>');
+    box.querySelectorAll("button").forEach(function(b){b.onclick=function(){cmd(b.dataset.c)}}); clk(); }
+  var fs=+(LS.get("rdc_pfs")||30);
+  function cmd(c){ if(c==="font"){fs=fs>=44?22:fs+4;LS.set("rdc_pfs",fs);document.documentElement.style.setProperty("--pfs",fs+"px");return} if(bc) bc.postMessage({cmd:c}) }
+  function clk(){var e=document.getElementById("pclk");if(e)e.textContent="已講 "+fmt(Date.now()-t0)} setInterval(clk,1000);
+  document.documentElement.style.setProperty("--pfs",fs+"px");
+  if(bc){ bc.onmessage=function(m){var d=m.data||{}; if(typeof d.cur==="number"){pc=d.cur;draw()}}; bc.postMessage({cmd:"sync"}) }
+  addEventListener("keydown",function(e){
+    if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>=0){cmd("next");e.preventDefault()}
+    else if(["ArrowLeft","PageUp","Backspace"].indexOf(e.key)>=0){cmd("prev");e.preventDefault()}
+    else if(e.key==="Home"){cmd("home");e.preventDefault()}
+    else if(e.key==="a"||e.key==="A"){cmd("reveal")}
+    else if(e.key==="r"||e.key==="R"){t0=Date.now();clk()} });
+  draw();
+  return;
+}
+
 // =================== 主持端（簡報） ===================
 var sess=LS.get("rdc_sess"); if(!sess||sess.length<8){sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess)}
 var bIdx=0, cli=null, TP="", net="wait", rows={}, hostPhase="lobby", failT=null, deadline={}, autoRev={};
@@ -3325,11 +3406,12 @@ function syncPhase(){ // 翻到任務頁時自動開放該任務；最後一頁�
   hostPhase=want; if(DUR[want]) deadline[want]=Date.now()+DUR[want]+2000; publishPhase();
 }
 // ----- 翻頁 -----
+var pbc=null; try{pbc=new BroadcastChannel("rdc-deck")}catch(e){}
 var deck=document.getElementById("deck"), slides=[].slice.call(deck.querySelectorAll(":scope>section")), cur=0;
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transformOrigin="50% 50%";deck.style.transform="translate(-50%,-50%) scale("+s+")"}
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,k){s.classList.toggle("on",k===cur)});setText("pgno",(cur+1)+" / "+slides.length);
   var a=slides[cur].querySelector("aside"),n=document.getElementById("notes");if(n)n.textContent=a?a.textContent:"";
-  try{if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1))}catch(e){} syncPhase(); enterCount(slides[cur])}
+  try{if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1))}catch(e){} syncPhase(); enterCount(slides[cur]); if(pbc) try{pbc.postMessage({cur:cur})}catch(e){} }
 addEventListener("resize",fit);
 addEventListener("hashchange",function(){var n=parseInt((location.hash||"#1").slice(1),10)-1;if(n>=0&&n!==cur)go(n)});
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||document.getElementById("dlg").style.display==="flex")return;
@@ -3338,10 +3420,15 @@ addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||document.g
   else if(["ArrowLeft","PageUp","Backspace"].indexOf(e.key)>=0){go(cur-1);e.preventDefault()}
   else if(e.key==="f"||e.key==="F"){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
   else if(e.key==="n"||e.key==="N"){var n=document.getElementById("notes");n.style.display=n.style.display==="block"?"none":"block"}
-  else if(e.key==="a"||e.key==="A"){var id=slides[cur].id;if(id==="task1")rdcReveal(1);if(id==="task2")rdcReveal(2)}});
+  else if(e.key==="a"||e.key==="A"){doReveal()}
+  else if(e.key==="p"||e.key==="P"){rdcPresenter()}});
 function next(){ if(cur===slides.length-1){ newRound(); go(0) } else go(cur+1) } // 最後一頁再往下＝回第一頁、開新的一輪
 window.rdcGo=function(d){ if(d>0) next(); else go(cur+d) };
 window.rdcHome=function(){ go(0) };
+function doReveal(){var id=slides[cur].id;if(id==="task1")rdcReveal(1);if(id==="task2")rdcReveal(2)}
+window.rdcPresenter=function(){ var w=window.open(location.pathname+"?presenter=1","rdc_presenter","width=1100,height=720"); if(!w) alertMsg() };
+function alertMsg(){ var n=document.getElementById("notes"); n.style.display="block"; n.textContent="講者視窗被瀏覽器擋住了：請允許這個網站開啟彈出式視窗，再按一次 P。" }
+if(pbc) pbc.onmessage=function(m){var d=m.data||{}; if(d.cmd==="next")next(); else if(d.cmd==="prev")go(cur-1); else if(d.cmd==="home")go(0); else if(d.cmd==="reveal")doReveal(); else if(d.cmd==="sync")pbc.postMessage({cur:cur})};
 fit(); go(parseInt((location.hash||"#1").slice(1),10)-1||0); drawQR(); render(); hostConnect();
 })();
 
