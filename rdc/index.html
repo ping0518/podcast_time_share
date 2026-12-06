@@ -2646,6 +2646,28 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 #task2 .totals .score.sm2{font-size:64px;line-height:1;margin:4px 0 0}
 #task2 .totals .lead-badge{margin:0 0 4px;font-size:18px}
 
+/* 手機：可捲動（修正 iOS 卡住） */
+html.player,html.player body{overflow:auto!important;height:auto!important;-webkit-overflow-scrolling:touch}
+/* 任務 1 地圖（重排，圖示在圓圈中央，標籤不重疊） */
+#app .dwrap{max-width:none!important;width:100%}
+#app .spot{width:60px;height:60px}
+#app .spot .ring{inset:4px;border-width:2px}
+#app .spot .lab{font-size:11px;padding:1px 5px;margin-top:-2px}
+#app .flagdock{font-size:13px;padding-left:68px}
+/* 結果頁（精簡） */
+#app .res{display:flex;align-items:center;gap:18px;border-top:2px solid #16181D;border-bottom:1px solid #D3D0C8;padding:10px 0}
+#app .res .big{font-size:72px;margin:0}
+#app .resr{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#5A5F69}
+#app .resr b{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#16181D}
+#app .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#app .chip{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid #D3D0C8;padding:7px 8px;font-size:13px;line-height:1.3;font-weight:700}
+#app .chip em{font-style:normal;font-size:11px;white-space:nowrap}
+#app .chip.ok{border:2px solid #0F766E}#app .chip.ok em{color:#0F766E}
+#app .chip.bad{border:2px solid #C2410C}#app .chip.bad em{color:#C2410C}
+#app .chip.miss{border:2px dashed #16181D}
+#app .chip.no{color:#5A5F69;font-weight:500}
+#app .fin{font-weight:900;font-size:15px;margin-top:14px}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -3054,7 +3076,7 @@ function q2score(a){return a.filter(function(id){var o=Q2.filter(function(x){ret
 
 // =================== 學員端（手機） ===================
 if(params.get("play")){
-  document.body.className="player";
+  document.body.className="player"; document.documentElement.classList.add("player");
   var team=params.get("play")==="B"?"B":"A", sess=params.get("s")||"", bIdx=params.get("b")==="1"?1:0, app=document.getElementById("app");
   var K="rdc_p_"+sess; var me={}; try{me=JSON.parse(LS.get(K)||"{}")}catch(e){me={}}
   if(me.team&&me.team!==team){me={}} me.team=team; if(!me.pid) me.pid=Math.random().toString(36).slice(2,10);
@@ -3112,23 +3134,24 @@ if(params.get("play")){
     go.onclick=function(){ if(ok()||net!=="on") return n===1?q1():q2(); document.getElementById("msg").textContent="講師還沒開放任務 "+n+"，請稍候。" };
   }
   // 任務 1：把 RDC 旗子拖到地圖上的位置（也可以直接點位置）
-  var SPOTS={airport:{x:80,y:22,t:"國際機場"},center:{x:47,y:44,t:"市中心廣場"},zone:{x:22,y:70,t:"災區現場旁"},hosp:{x:62,y:66,t:"縣立醫院旁"}};
+  var SPOTS={airport:{x:78,y:22,t:"國際機場"},center:{x:32,y:24,t:"市中心廣場"},hosp:{x:62,y:62,t:"縣立醫院旁"},zone:{x:24,y:70,t:"災區現場旁"}};
+  function ico(id,cx,cy){ // 圖示畫在地點正中央（viewBox 320×260）
+    var g='<g transform="translate('+cx+' '+cy+')">';
+    if(id==="airport") g+='<rect x="-15" y="-3" width="30" height="6" fill="#16181D"/><path d="M-6 -2 L4 -12 L8 -12 L3 -2 Z M-6 2 L4 12 L8 12 L3 2 Z M-12 -1 L-15 -6 L-12 -6 L-8 -1 Z" fill="#16181D"/>';
+    if(id==="center") g+='<rect x="-13" y="-6" width="8" height="16" fill="#16181D"/><rect x="-3" y="-12" width="8" height="22" fill="#16181D"/><rect x="7" y="-2" width="7" height="12" fill="#16181D"/>';
+    if(id==="hosp") g+='<rect x="-11" y="-11" width="22" height="22" fill="#FFF" stroke="#16181D" stroke-width="2"/><text x="0" y="6" font-size="15" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#16181D">H</text>';
+    if(id==="zone") g+='<path d="M-12 10 L-12 -2 M-16 1 L-2 -10 L12 6" stroke="#16181D" stroke-width="3" fill="none"/><path d="M8 10 L14 1" stroke="#16181D" stroke-width="3"/><rect x="-6" y="5" width="6" height="5" fill="#5A5F69"/><rect x="2" y="6" width="5" height="4" fill="#16181D"/><line x1="-17" y1="11" x2="17" y2="11" stroke="#16181D" stroke-width="2"/>';
+    return g+'</g>';
+  }
   function dragMap(){
-    return '<div class="dwrap" id="dwrap"><div class="dmap" id="dmap"><svg viewBox="0 0 320 260" preserveAspectRatio="none" aria-hidden="true">'+
-    '<rect width="320" height="260" fill="#F7F6F2"/>'+
-    '<path d="M268 0 C250 50 282 100 262 150 C246 190 270 225 258 260 L320 260 L320 0 Z" fill="#D3D0C8"/>'+
-    '<text x="290" y="140" font-size="12" fill="#5A5F69" font-family="sans-serif">海</text>'+
-    '<g stroke="#16181D" stroke-width="2" fill="none"><line x1="232" y1="40" x2="270" y2="76"/><line x1="226" y1="50" x2="262" y2="84" stroke-dasharray="4 4"/></g>'+
-    '<g fill="#16181D"><rect x="128" y="96" width="12" height="20"/><rect x="143" y="88" width="14" height="28"/><rect x="160" y="100" width="10" height="16"/></g>'+
-    '<rect x="186" y="160" width="22" height="22" fill="#FFF" stroke="#16181D" stroke-width="2"/><text x="197" y="177" font-size="15" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#16181D">H</text>'+
-    '<rect x="18" y="150" width="104" height="80" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"/>'+
-    '<path d="M40 210 L40 188 M34 192 L62 172 L86 200" stroke="#16181D" stroke-width="3" fill="none"/><path d="M80 210 L90 194" stroke="#16181D" stroke-width="3"/>'+
-    '<rect x="54" y="200" width="8" height="6" fill="#5A5F69" transform="rotate(-15 58 203)"/><rect x="66" y="203" width="7" height="5" fill="#16181D"/>'+
-    '<line x1="24" y1="212" x2="114" y2="212" stroke="#16181D" stroke-width="2"/><text x="20" y="145" font-size="10" fill="#C2410C" font-family="sans-serif" font-weight="700">受災最重區域</text>'+
-    '</svg>'+
-    Object.keys(SPOTS).map(function(k,i){var s=SPOTS[k];return '<button class="spot" data-id="'+k+'" style="left:'+s.x+'%;top:'+s.y+'%"><span class="ring"></span><span class="lab">'+s.t+'</span></button>'}).join("")+
-    '</div><div class="flagdock">↑ 把旗子拖到地圖上的地點</div><div class="flag" id="flag" role="img" aria-label="RDC 旗子"><svg viewBox="0 0 40 52"><line x1="6" y1="4" x2="6" y2="50" stroke="#16181D" stroke-width="3"/><path d="M7 5 L36 12 L7 20 Z" fill="#16181D"/><text x="9" y="16" font-size="7" fill="#FFF" font-family="sans-serif" font-weight="700">RDC</text></svg></div>'+
-    '</div>';
+    var sv='<svg viewBox="0 0 320 260" preserveAspectRatio="none" aria-hidden="true"><rect width="320" height="260" fill="#F7F6F2"/>'+
+      '<path d="M282 0 C268 50 296 100 280 150 C266 190 288 225 278 260 L320 260 L320 0 Z" fill="#D3D0C8"/><text x="296" y="140" font-size="11" fill="#5A5F69" font-family="sans-serif">海</text>'+
+      '<rect x="16" y="140" width="122" height="112" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"/><text x="20" y="134" font-size="10" fill="#C2410C" font-family="sans-serif" font-weight="700">受災最重區域</text>';
+    Object.keys(SPOTS).forEach(function(k){var s=SPOTS[k]; sv+=ico(k,s.x*3.2,s.y*2.6)});
+    sv+='</svg>';
+    return '<div class="dwrap" id="dwrap"><div class="dmap" id="dmap">'+sv+
+      Object.keys(SPOTS).map(function(k){var s=SPOTS[k];return '<button class="spot" data-id="'+k+'" style="left:'+s.x+'%;top:'+s.y+'%" aria-label="'+s.t+'"><span class="ring"></span><span class="lab">'+s.t+'</span></button>'}).join("")+
+      '</div><div class="flagdock">← 按住旗子，拖到地圖上</div><div class="flag" id="flag" role="img" aria-label="RDC 旗子"><svg viewBox="0 0 40 52"><line x1="6" y1="4" x2="6" y2="50" stroke="#16181D" stroke-width="3"/><path d="M7 5 L36 12 L7 20 Z" fill="#16181D"/><text x="9" y="16" font-size="7" fill="#FFF" font-family="sans-serif" font-weight="700">RDC</text></svg></div></div>';
   }
   function q1(){
     waiting=0;
@@ -3177,10 +3200,13 @@ if(params.get("play")){
   }
   function done(){
     var a=me.q2||[], good=a.filter(function(id){return Q2.filter(function(o){return o.id===id})[0].ok}).length, tot=(me.q1s||0)+(me.q2s||0);
-    screen(badge()+(me.q2late?'<p class="src">時間到，已用你選好的項目送出。</p>':'')+'<p class="eb">任務完成 · RESULT</p><h1>你的總分</h1><div class="rule"></div><div class="big">'+tot+'</div>'+
-      '<p>滿分 100　｜　任務 1 '+(me.q1===Q1_OK?"答對（40）":me.q1==="timeout"?"未作答（0）":"答錯（0）")+'　｜　任務 2 對 '+good+' / 6（'+(me.q2s||0)+'）</p>'+
-      '<p class="eb" style="margin-top:16px">任務 2 你的選擇</p><div class="grid">'+Q2.map(function(o){var s=a.indexOf(o.id)>=0;var c=s?(o.ok?"sel right":"sel wrong"):(o.ok?"miss":"");return '<div class="tile '+c+'">'+o.t+'<small>'+(s?"你有選":"")+'</small></div>'}).join("")+'</div>'+
-      '<p><b>答案與兩組成績請看大螢幕！</b></p>');
+    var big='<div class="bigteam'+(team==="B"?" b":"")+'"><span class="L">'+team+'</span><span>'+teamName(team)+'<br><b>'+esc(me.name||"")+'</b></span></div>';
+    screen(big+(me.q2late?'<p class="src">時間到，已用你選好的項目送出。</p>':'')+'<p class="eb">任務完成 · RESULT</p>'+
+      '<div class="res"><div class="big">'+tot+'</div><div class="resr"><span>滿分 100</span><span>任務 1　'+(me.q1===Q1_OK?"答對":me.q1==="timeout"?"未作答":"答錯")+'　<b>'+(me.q1s||0)+'</b>/40</span><span>任務 2　對 '+good+' 樣　<b>'+(me.q2s||0)+'</b>/60</span></div></div>'+
+      '<p class="eb" style="margin-top:14px">任務 2 對照</p><div class="chips">'+
+      Q2.map(function(o){var s=a.indexOf(o.id)>=0; var cls=s?(o.ok?"ok":"bad"):(o.ok?"miss":"no"); var tag=s?(o.ok?"✓ 選對":"✗ 不必帶"):(o.ok?"漏選":"");
+        return '<div class="chip '+cls+'"><span>'+o.t+'</span><em>'+tag+'</em></div>'}).join("")+'</div>'+
+      '<p class="fin">答案解說與兩組成績請看大螢幕。</p>');
   }
   route();
   return;
