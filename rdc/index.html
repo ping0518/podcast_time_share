@@ -3067,7 +3067,7 @@ html.player,html.player body{overflow:auto!important;height:auto!important;-webk
 </div>
 <div id="notes"></div>
 <div id="dlg"><div class="box"><p class="dt"></p><p class="db"></p><input type="text" autocomplete="off" spellcheck="false"><p class="de"></p><div class="row"><button class="cancel">取消</button><button class="ok">確定</button></div></div></div>
-<div id="nav"><button onclick="rdcGo(-1)">◀</button><span id="pgno"></span><button onclick="rdcGo(1)">▶</button><span>　← → 換頁　F 全螢幕　N 備註</span></div>
+<div id="nav"><button onclick="rdcGo(-1)">◀</button><span id="pgno"></span><button onclick="rdcGo(1)">▶</button><button onclick="rdcHome()" title="回第一頁（Home）">⏮</button><span>　← → 換頁　Home 第一頁　F 全螢幕　N 備註</span></div>
 <script>
 /* RDC 互動簡報：主持端（簡報）＋學員端（手機） */
 (function(){
@@ -3288,9 +3288,11 @@ function dlg(title,body,okText,withInput,val,cb){
   d.querySelector(".cancel").onclick=function(){d.style.display="none"};
   d.querySelector(".ok").onclick=function(){ var r=cb(inp.value.trim()); if(r){err.textContent=r} else d.style.display="none" };
 }
-window.rdcNewSession=function(){ dlg("開新的一場？","大螢幕會清空，學員要重新掃 QR Code。","開新的一場",false,"",function(){
+function newRound(){
   if(cli&&cli.connected) cli.publish(TP+"phase","",{qos:1,retain:true});
-  sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess);rows={};hostPhase="lobby";deadline={};autoRev={};bIdx=0;drawQR();render();hostConnect();syncPhase() }) };
+  sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess);rows={};hostPhase="lobby";deadline={};autoRev={};bIdx=0;
+  slides.forEach(function(x){x.classList.remove("revealed")}); drawQR();render();hostConnect() }
+window.rdcNewSession=function(){ dlg("開新的一場？","大螢幕會清空，學員要重新掃 QR Code。","開新的一場",false,"",function(){ newRound(); syncPhase() }) };
 window.rdcReveal=function(n){var s=document.getElementById("task"+n);if(!s)return; var on=!s.classList.contains("revealed");
   if(on){ var f=[].slice.call(s.querySelectorAll(".bars .fill")); var w=f.map(function(e){return e.style.width}); f.forEach(function(e){e.style.width="0%"}); s.classList.add("revealed");
     requestAnimationFrame(function(){requestAnimationFrame(function(){f.forEach(function(e,i){e.style.width=w[i]})})});
@@ -3331,12 +3333,15 @@ function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(functi
 addEventListener("resize",fit);
 addEventListener("hashchange",function(){var n=parseInt((location.hash||"#1").slice(1),10)-1;if(n>=0&&n!==cur)go(n)});
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||document.getElementById("dlg").style.display==="flex")return;
-  if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>=0){go(cur+1);e.preventDefault()}
+  if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>=0){next();e.preventDefault()}
+  else if(e.key==="Home"){go(0);e.preventDefault()} else if(e.key==="End"){go(slides.length-1);e.preventDefault()}
   else if(["ArrowLeft","PageUp","Backspace"].indexOf(e.key)>=0){go(cur-1);e.preventDefault()}
   else if(e.key==="f"||e.key==="F"){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
   else if(e.key==="n"||e.key==="N"){var n=document.getElementById("notes");n.style.display=n.style.display==="block"?"none":"block"}
   else if(e.key==="a"||e.key==="A"){var id=slides[cur].id;if(id==="task1")rdcReveal(1);if(id==="task2")rdcReveal(2)}});
-window.rdcGo=function(d){go(cur+d)};
+function next(){ if(cur===slides.length-1){ newRound(); go(0) } else go(cur+1) } // 最後一頁再往下＝回第一頁、開新的一輪
+window.rdcGo=function(d){ if(d>0) next(); else go(cur+d) };
+window.rdcHome=function(){ go(0) };
 fit(); go(parseInt((location.hash||"#1").slice(1),10)-1||0); drawQR(); render(); hostConnect();
 })();
 
