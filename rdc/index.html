@@ -2567,6 +2567,13 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 #app .bigteam b{font-size:24px;font-weight:900}
 #app a{color:#16181D;font-weight:700}
 
+.cdbox{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #16181D;padding-bottom:8px;margin-bottom:24px}
+.cd{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:96px;line-height:1;letter-spacing:-.03em;margin:0;color:#16181D}
+.cd.hot{color:#C2410C}
+.cd.done{font-family:'Noto Sans TC',Arial,sans-serif;font-weight:900;font-size:72px}
+#app .timer{font-size:18px;color:#16181D;border:2px solid #16181D;padding:2px 10px}
+#app .timer.hot{color:#FFFFFF;background:#C2410C;border-color:#C2410C}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -2727,7 +2734,7 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 </section>
 
 <section id="task1" data-transition="fade">
-<p class="eyebrow">互動任務 1 · 滿分 40</p>
+<p class="eyebrow">互動任務 1 · 滿分 40 · 限時 30 秒</p>
 <h2>RDC 應該設在哪裡？</h2>
 <svg class="ruler" width="1664" height="24" viewBox="0 0 1664 24" aria-label="刻度尺分隔線"><defs><pattern id="mn91" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#5A5F69"/></pattern><pattern id="mj91" width="120" height="22" patternUnits="userSpaceOnUse"><rect width="2" height="22" fill="#16181D"/></pattern></defs><rect width="1664" height="2" fill="#16181D"/><rect width="1664" height="10" fill="url(#mn91)"/><rect width="1664" height="22" fill="url(#mj91)"/><rect x="1662" width="2" height="22" fill="#16181D"/></svg>
 <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;flex:1">
@@ -2736,10 +2743,10 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 <div class="bars" style="gap:18px"><div class="bar ok"><p class="lbl">國際機場<b>正解</b></p><div class="track"><div class="fill" id="q1f_airport" style="width:0%"></div></div><p class="pct" id="q1p_airport">0%</p></div><div class="bar"><p class="lbl">市中心廣場</p><div class="track"><div class="fill" id="q1f_center" style="width:0%"></div></div><p class="pct" id="q1p_center">0%</p></div><div class="bar"><p class="lbl">災區現場旁</p><div class="track"><div class="fill" id="q1f_zone" style="width:0%"></div></div><p class="pct" id="q1p_zone">0%</p></div><div class="bar"><p class="lbl">縣立醫院旁</p><div class="track"><div class="fill" id="q1f_hosp" style="width:0%"></div></div><p class="pct" id="q1p_hosp">0%</p></div></div>
 <p class="reveal-only" style="font-size:30px;margin-top:36px">RDC 設在國際援助的<b>主要入境點</b>，通常是國際機場或海港。</p>
 </div>
-<div style="display:flex;flex-direction:column"><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t1sA">—</p><p class="meta" id="t1nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t1sB">—</p><p class="meta" id="t1nB">已作答 0 / 0</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(1)">公布答案</button></div></div>
+<div style="display:flex;flex-direction:column"><div class="cdbox"><p class="label">剩餘時間 · TIME LEFT</p><p class="cd" id="cd1">0:30</p></div><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t1sA">—</p><p class="meta" id="t1nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t1sB">—</p><p class="meta" id="t1nB">已作答 0 / 0</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(1)">公布答案</button></div></div>
 </div>
 <div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.16、34　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">06 / 20</p></div>
-<aside>翻到這一頁時，學員手機會自動開放任務 1。等大部分人作答後，按「公布答案」（或鍵盤 A）顯示全班選擇比例與正解，再翻到下一頁講解。</aside>
+<aside>翻到這一頁時，學員手機會自動開放任務 1，倒數 30 秒。時間到時，沒作答的人記 0 分，大螢幕會自動公布答案；也可以提早按「公布答案」（或鍵盤 A）。公布後翻到下一頁講解。</aside>
 </section>
 <section id="where" data-transition="fade">
 <p class="eyebrow">設在哪裡、由誰設立 · WHERE & WHO</p>
@@ -2852,7 +2859,7 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 </section>
 
 <section id="task2" data-transition="fade">
-<p class="eyebrow">互動任務 2 · 滿分 60</p>
+<p class="eyebrow">互動任務 2 · 滿分 60 · 限時 60 秒</p>
 <h2>開設 RDC，要帶哪 6 樣？</h2>
 <svg class="ruler" width="1664" height="24" viewBox="0 0 1664 24" aria-label="刻度尺分隔線"><defs><pattern id="mn92" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#5A5F69"/></pattern><pattern id="mj92" width="120" height="22" patternUnits="userSpaceOnUse"><rect width="2" height="22" fill="#16181D"/></pattern></defs><rect width="1664" height="2" fill="#16181D"/><rect width="1664" height="10" fill="url(#mn92)"/><rect width="1664" height="22" fill="url(#mj92)"/><rect x="1662" width="2" height="22" fill="#16181D"/></svg>
 <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;flex:1">
@@ -2860,10 +2867,10 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 <p class="label" style="margin-bottom:12px">請用手機作答 · 全班選擇比例</p>
 <div class="bars" style="gap:4px"><div class="bar ok sm"><p class="lbl">資通訊設備（筆電、衛星電話等）<b>正解</b></p><div class="track"><div class="fill" id="q2f_itc" style="width:0%"></div></div><p class="pct" id="q2p_itc">0%</p></div><div class="bar ok sm"><p class="lbl">全職人員至少 2 名<b>正解</b></p><div class="track"><div class="fill" id="q2f_staff" style="width:0%"></div></div><p class="pct" id="q2p_staff">0%</p></div><div class="bar ok sm"><p class="lbl">RDC 旗幟<b>正解</b></p><div class="track"><div class="fill" id="q2f_flag" style="width:0%"></div></div><p class="pct" id="q2p_flag">0%</p></div><div class="bar ok sm"><p class="lbl">RDC 表格與文件<b>正解</b></p><div class="track"><div class="fill" id="q2f_forms" style="width:0%"></div></div><p class="pct" id="q2p_forms">0%</p></div><div class="bar ok sm"><p class="lbl">辦公文具箱<b>正解</b></p><div class="track"><div class="fill" id="q2f_office" style="width:0%"></div></div><p class="pct" id="q2p_office">0%</p></div><div class="bar ok sm"><p class="lbl">兩天自給自足（食物、水）<b>正解</b></p><div class="track"><div class="fill" id="q2f_self2" style="width:0%"></div></div><p class="pct" id="q2p_self2">0%</p></div><div class="bar sm"><p class="lbl">重型發電機</p><div class="track"><div class="fill" id="q2f_gen" style="width:0%"></div></div><p class="pct" id="q2p_gen">0%</p></div><div class="bar sm"><p class="lbl">X 光機</p><div class="track"><div class="fill" id="q2f_xray" style="width:0%"></div></div><p class="pct" id="q2p_xray">0%</p></div><div class="bar sm"><p class="lbl">折疊病床</p><div class="track"><div class="fill" id="q2f_beds" style="width:0%"></div></div><p class="pct" id="q2p_beds">0%</p></div><div class="bar sm"><p class="lbl">一個月物資</p><div class="track"><div class="fill" id="q2f_month" style="width:0%"></div></div><p class="pct" id="q2p_month">0%</p></div><div class="bar sm"><p class="lbl">診療床</p><div class="track"><div class="fill" id="q2f_exam" style="width:0%"></div></div><p class="pct" id="q2p_exam">0%</p></div><div class="bar sm"><p class="lbl">急救醫療包</p><div class="track"><div class="fill" id="q2f_firstaid" style="width:0%"></div></div><p class="pct" id="q2p_firstaid">0%</p></div></div>
 </div>
-<div style="display:flex;flex-direction:column"><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t2sA">—</p><p class="meta" id="t2nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t2sB">—</p><p class="meta" id="t2nB">已作答 0 / 0</p></div></div><div class="board totals" style="margin-top:28px"><div class="tcol"><p class="lead-badge" id="winA">領先</p><p class="label">A 組 · 兩任務總分</p><p class="score sm2" id="totA">—</p></div><div class="tcol b"><p class="lead-badge" id="winB">領先</p><p class="label">B 組 · 兩任務總分</p><p class="score sm2" id="totB">—</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(2)">公布答案</button></div></div>
+<div style="display:flex;flex-direction:column"><div class="cdbox"><p class="label">剩餘時間 · TIME LEFT</p><p class="cd" id="cd2">1:00</p></div><p class="label" style="margin-bottom:16px">即時作答 · 平均分數</p><div class="board"><div class="tcol"><p class="teamname">A 組</p><p class="score" id="t2sA">—</p><p class="meta" id="t2nA">已作答 0 / 0</p></div><div class="tcol b"><p class="teamname">B 組</p><p class="score" id="t2sB">—</p><p class="meta" id="t2nB">已作答 0 / 0</p></div></div><div class="board totals" style="margin-top:28px"><div class="tcol"><p class="lead-badge" id="winA">領先</p><p class="label">A 組 · 兩任務總分</p><p class="score sm2" id="totA">—</p></div><div class="tcol b"><p class="lead-badge" id="winB">領先</p><p class="label">B 組 · 兩任務總分</p><p class="score sm2" id="totB">—</p></div></div><div class="fill"></div><div style="display:flex;align-items:center;justify-content:flex-end"><p class="status live">—</p><button class="hostbtn" onclick="rdcReveal(2)">公布答案</button></div></div>
 </div>
 <div class="foot"><p>來源：WHO《EMTCC Coordination Handbook》p.35　｜　115年度 災難醫療協調課程（T-DHCC）</p><p class="pg">15 / 20</p></div>
-<aside>翻到這一頁時，學員手機會自動開放任務 2。按「公布答案」（或鍵盤 A）顯示選擇比例、正解與兩組總分，再翻到下一頁講解開設條件。</aside>
+<aside>翻到這一頁時，學員手機會自動開放任務 2，倒數 60 秒。時間到時，手機會用學員已選的項目自動送出，大螢幕自動公布選擇比例、正解與兩組總分；也可以提早按「公布答案」（或鍵盤 A）。公布後翻到下一頁講解開設條件。</aside>
 </section>
 <section id="minimum" data-transition="fade">
 <p class="eyebrow">開設條件 · MINIMUM CAPACITY</p>
@@ -2956,7 +2963,7 @@ body.player{overflow:auto;background:#FFFFFF;height:auto}
 var Q1=[{id:"airport",t:"國際機場",d:"國際航班與救援物資進出"},{id:"center",t:"市中心廣場",d:"空間大、交通方便"},{id:"zone",t:"災區現場旁",d:"最靠近受災民眾"},{id:"hosp",t:"縣立醫院旁",d:"方便醫療隊直接支援"}];
 var Q1_OK="airport";
 var Q2=[{id:"itc",t:"資通訊設備",d:"筆電、BGAN、手機、衛星電話",ok:1},{id:"staff",t:"全職人員至少 2 名",d:"熟悉 VOSOCC、EMTCC 方法",ok:1},{id:"flag",t:"RDC 旗幟",d:"讓抵達的隊伍找得到",ok:1},{id:"forms",t:"RDC 表格與文件",d:"登記、簡報用",ok:1},{id:"office",t:"辦公文具箱",d:"裝箱好的文具用品",ok:1},{id:"self2",t:"兩天自給自足",d:"食物、水，必要時睡袋帳篷",ok:1},{id:"gen",t:"重型發電機",d:"大型供電設備",ok:0},{id:"xray",t:"X 光機",d:"影像檢查設備",ok:0},{id:"beds",t:"折疊病床",d:"收治傷患用",ok:0},{id:"month",t:"一個月物資",d:"長期駐留補給",ok:0},{id:"exam",t:"診療床",d:"看診用",ok:0},{id:"firstaid",t:"急救醫療包",d:"處置傷患用",ok:0}];
-var NEED=6;
+var NEED=6, DUR={q1:30000,q2:60000};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var params=new URLSearchParams(location.search);
 var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
@@ -2983,8 +2990,11 @@ if(params.get("play")){
   var top='<div class="top"><div style="background:#C2410C"></div><div style="background:#0F766E"></div><div style="background:#1D4ED8"></div><div style="background:#6D28D9"></div></div>';
   function badge(){return '<span class="badge'+(team==="B"?" b":"")+'">'+teamName(team)+(me.name?'　'+esc(me.name):'')+'</span>'}
   function screen(html){app.innerHTML=top+'<div class="wrap">'+html+'</div>';window.scrollTo(0,0)}
-  var tick=null,t0=0,cli=null,TP="",net="wait",curPhase=null,waiting=0;
-  function timer(){clearInterval(tick);t0=Date.now();tick=setInterval(function(){var el=document.getElementById("tm");if(el)el.textContent=fmt(Date.now()-t0)},500)}
+  var tick=null,t0=0,cli=null,TP="",net="wait",curPhase=null,waiting=0,until={};
+  function timer(k,onEnd){clearInterval(tick);t0=Date.now();
+    var end=t0+DUR[k]; if(until[k]){var u=until[k]; end=Math.max(t0+3000,Math.min(t0+DUR[k],u))}
+    function upd(){var r=end-Date.now(),el=document.getElementById("tm");if(el){el.textContent="剩 "+fmt(Math.max(0,r));el.classList.toggle("hot",r<=10000)} if(r<=0){clearInterval(tick);onEnd()}}
+    upd(); tick=setInterval(upd,250)}
   function send(ev){ if(cli&&cli.connected) cli.publish(TP+"ev",JSON.stringify(ev),{qos:1}) }
   function evs(){var o=[];var b={team:team,pid:me.pid,name:me.name};
     if(me.name)o.push(Object.assign({kind:"join"},b));
@@ -2994,7 +3004,7 @@ if(params.get("play")){
   function setNet(s){net=s;var e=document.getElementById("net");if(e)e.textContent=s==="on"?"已連線大螢幕":s==="wait"?"連線中…":"目前離線，答案只會留在你的手機"}
   if(sess) cli=connect(bIdx,sess,function(c,T){TP=T;c.subscribe([T+"phase",T+"ctl"]);sendAll()},function(t,d){
     if(t==="ctl"&&d&&d.req==="sync") sendAll();
-    if(t==="phase"&&d){curPhase=d.phase; if(waiting===1&&(curPhase==="q1"||curPhase==="q2")) q1(); else if(waiting===2&&curPhase==="q2") q2()}
+    if(t==="phase"&&d){curPhase=d.phase; until=d.until||{}; if(waiting===1&&(curPhase==="q1"||curPhase==="q2")) q1(); else if(waiting===2&&curPhase==="q2") q2()}
   },setNet);
   else net="off";
   function route(){ waiting=0;
@@ -3034,10 +3044,14 @@ if(params.get("play")){
     '<text x="272" y="100" font-size="12" fill="#5A5F69" font-family="sans-serif">海</text><text x="44" y="196" font-size="11" fill="#C2410C" font-family="sans-serif">受災最重區域</text></svg>';
   }
   function q1(){
-    waiting=0; timer();
-    screen('<div class="hd">'+badge()+'<span class="timer" id="tm">0:00</span></div><p class="eb">任務 1 · 選址</p><h1>RDC 應該設在哪裡？</h1><div class="rule"></div>'+mapSvg()+
+    waiting=0;
+    screen('<div class="hd">'+badge()+'<span class="timer" id="tm">剩 0:30</span></div><p class="eb">任務 1 · 選址 · 限時 30 秒</p><h1>RDC 應該設在哪裡？</h1><div class="rule"></div>'+mapSvg()+
       Q1.map(function(o,i){return '<button class="opt" data-id="'+o.id+'"><span class="k">'+(i+1)+'</span><span>'+o.t+'<br><small style="font-weight:500;opacity:.75">'+o.d+'</small></span></button>'}).join("")+'<div id="fb"></div>');
     var chosen=null;
+    timer("q1",function(){ if(chosen) return; chosen="timeout"; me.q1="timeout"; me.q1s=0; me.q1ms=DUR.q1; save(); sendAll();
+      app.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.dataset.id===Q1_OK)x.classList.add("right")});
+      document.getElementById("fb").innerHTML='<div class="fb"><div class="v">時間到！正解是 1 國際機場</div><p class="src">答案解說請看大螢幕。</p></div><button class="btn" id="nx">完成</button>';
+      document.getElementById("nx").onclick=route; document.getElementById("fb").scrollIntoView({behavior:"smooth"}); });
     app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
       if(chosen) return; chosen=b.dataset.id; clearInterval(tick); var ok=chosen===Q1_OK;
       me.q1=chosen; me.q1s=ok?40:0; me.q1ms=Date.now()-t0; save(); sendAll();
@@ -3047,8 +3061,8 @@ if(params.get("play")){
     }});
   }
   function q2(){
-    waiting=0; timer();
-    screen('<div class="hd">'+badge()+'<span class="timer" id="tm">0:00</span></div><p class="eb">任務 2 · 準備</p><h1>開設 RDC，要帶哪 6 樣？</h1><div class="rule"></div><p>RDC 要輕裝、快速開設。點選 6 項，再按送出。</p>'+
+    waiting=0;
+    screen('<div class="hd">'+badge()+'<span class="timer" id="tm">剩 1:00</span></div><p class="eb">任務 2 · 準備 · 限時 60 秒</p><h1>開設 RDC，要帶哪 6 樣？</h1><div class="rule"></div><p>RDC 要輕裝、快速開設。點選 6 項，再按送出。</p>'+
       '<p class="counter" id="ct">已選 0 / '+NEED+'</p><div class="grid">'+Q2.map(function(o){return '<button class="tile" data-id="'+o.id+'">'+o.t+'<small>'+o.d+'</small></button>'}).join("")+'</div><button class="btn" id="sub" disabled>送出答案</button>');
     var sel={};
     app.querySelectorAll(".tile").forEach(function(b){b.onclick=function(){
@@ -3056,15 +3070,15 @@ if(params.get("play")){
       if(sel[id]){delete sel[id];b.classList.remove("sel")}else if(n<NEED){sel[id]=1;b.classList.add("sel")}
       n=Object.keys(sel).length;document.getElementById("ct").textContent="已選 "+n+" / "+NEED;document.getElementById("sub").disabled=n!==NEED;
     }});
-    document.getElementById("sub").onclick=function(){
-      clearInterval(tick); var a=Object.keys(sel);
-      me.q2=a; me.q2s=q2score(a); me.q2ms=Date.now()-t0; save(); sendAll(); done();
-    };
+    var sent=false; function submit(){ if(sent) return; sent=true; clearInterval(tick); var a=Object.keys(sel);
+      me.q2=a; me.q2s=q2score(a); me.q2ms=Math.min(DUR.q2,Date.now()-t0); me.q2late=Object.keys(sel).length<NEED; save(); sendAll(); done(); }
+    document.getElementById("sub").onclick=submit;
+    timer("q2",submit);
   }
   function done(){
     var a=me.q2||[], good=a.filter(function(id){return Q2.filter(function(o){return o.id===id})[0].ok}).length, tot=(me.q1s||0)+(me.q2s||0);
-    screen(badge()+'<p class="eb">任務完成 · RESULT</p><h1>你的總分</h1><div class="rule"></div><div class="big">'+tot+'</div>'+
-      '<p>滿分 100　｜　任務 1 '+(me.q1===Q1_OK?"答對（40）":"答錯（0）")+'　｜　任務 2 對 '+good+' / 6（'+(me.q2s||0)+'）</p>'+
+    screen(badge()+(me.q2late?'<p class="src">時間到，已用你選好的項目送出。</p>':'')+'<p class="eb">任務完成 · RESULT</p><h1>你的總分</h1><div class="rule"></div><div class="big">'+tot+'</div>'+
+      '<p>滿分 100　｜　任務 1 '+(me.q1===Q1_OK?"答對（40）":me.q1==="timeout"?"未作答（0）":"答錯（0）")+'　｜　任務 2 對 '+good+' / 6（'+(me.q2s||0)+'）</p>'+
       '<p class="eb" style="margin-top:16px">任務 2 你的選擇</p><div class="grid">'+Q2.map(function(o){var s=a.indexOf(o.id)>=0;var c=s?(o.ok?"sel right":"sel wrong"):(o.ok?"miss":"");return '<div class="tile '+c+'">'+o.t+'<small>'+(s?"你有選":"")+'</small></div>'}).join("")+'</div>'+
       '<p><b>答案與兩組成績請看大螢幕！</b></p>');
   }
@@ -3074,7 +3088,7 @@ if(params.get("play")){
 
 // =================== 主持端（簡報） ===================
 var sess=LS.get("rdc_sess"); if(!sess||sess.length<8){sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess)}
-var bIdx=0, cli=null, TP="", net="wait", rows={}, hostPhase="lobby", failT=null;
+var bIdx=0, cli=null, TP="", net="wait", rows={}, hostPhase="lobby", failT=null, deadline={}, autoRev={};
 function playUrl(t){return location.origin+location.pathname+"?play="+t+"&s="+sess+(bIdx?"&b=1":"")}
 function setText(id,v){var e=document.getElementById(id);if(!e)return; if(typeof v==="number"&&/^\d+$/.test(e.textContent)&&+e.textContent!==v) return countTo(e,+e.textContent,v); if(typeof v==="number"&&e.textContent==="—"&&v>0) return countTo(e,0,v); e.textContent=v}
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3103,7 +3117,12 @@ function hostConnect(){
     function(s){net=s;render();if(s==="off")drawQR()});
   failT=setTimeout(function(){ if(net!=="on"&&bIdx===0){bIdx=1;drawQR();hostConnect()} },9000);
 }
-function publishPhase(){ if(cli&&cli.connected) cli.publish(TP+"phase",JSON.stringify({phase:hostPhase}),{qos:1,retain:true}) }
+function publishPhase(){ if(cli&&cli.connected) cli.publish(TP+"phase",JSON.stringify({phase:hostPhase,until:deadline}),{qos:1,retain:true}) }
+function tickCD(){ [["q1",1],["q2",2]].forEach(function(p){ var k=p[0],n=p[1],e=document.getElementById("cd"+n); if(!e) return;
+  if(!deadline[k]){ e.textContent=fmt(DUR[k]); e.classList.remove("hot","done"); return }
+  var r=deadline[k]-Date.now(); e.textContent=r>0?fmt(r):"時間到"; e.classList.toggle("hot",r>0&&r<=10000); e.classList.toggle("done",r<=0);
+  if(r<=-1000&&!autoRev[k]){ autoRev[k]=1; var s=document.getElementById("task"+n); if(s&&!s.classList.contains("revealed")) rdcReveal(n) } }) }
+setInterval(tickCD,250);
 function dlg(title,body,okText,withInput,val,cb){
   var d=document.getElementById("dlg"); d.querySelector(".dt").textContent=title; d.querySelector(".db").textContent=body;
   var inp=d.querySelector("input"), err=d.querySelector(".de"); inp.style.display=withInput?"block":"none"; inp.value=val||""; err.textContent="";
@@ -3113,7 +3132,7 @@ function dlg(title,body,okText,withInput,val,cb){
 }
 window.rdcNewSession=function(){ dlg("開新的一場？","大螢幕會清空，學員要重新掃 QR Code。","開新的一場",false,"",function(){
   if(cli&&cli.connected) cli.publish(TP+"phase","",{qos:1,retain:true});
-  sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess);rows={};hostPhase="lobby";bIdx=0;drawQR();render();hostConnect();syncPhase() }) };
+  sess=Math.random().toString(36).slice(2,10);LS.set("rdc_sess",sess);rows={};hostPhase="lobby";deadline={};autoRev={};bIdx=0;drawQR();render();hostConnect();syncPhase() }) };
 window.rdcReveal=function(n){var s=document.getElementById("task"+n);if(!s)return; var on=!s.classList.contains("revealed");
   if(on){ var f=[].slice.call(s.querySelectorAll(".bars .fill")); var w=f.map(function(e){return e.style.width}); f.forEach(function(e){e.style.width="0%"}); s.classList.add("revealed");
     requestAnimationFrame(function(){requestAnimationFrame(function(){f.forEach(function(e,i){e.style.width=w[i]})})});
@@ -3142,7 +3161,7 @@ function render(){
 function syncPhase(){ // 翻到任務頁時自動開放該任務
   var id=slides[cur]&&slides[cur].id, want=id==="task1"?"q1":id==="task2"?"q2":null;
   if(!want) return; var order=["lobby","q1","q2"]; if(order.indexOf(want)<=order.indexOf(hostPhase)) return;
-  hostPhase=want; publishPhase();
+  hostPhase=want; deadline[want]=Date.now()+DUR[want]+2000; publishPhase();
 }
 // ----- 翻頁 -----
 var deck=document.getElementById("deck"), slides=[].slice.call(deck.querySelectorAll(":scope>section")), cur=0;
